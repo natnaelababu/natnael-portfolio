@@ -1,0 +1,89 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 3483 >>
+stream
+1.000 1.000 1.000 rg 0 0 595 842 re f
+0.086 0.212 0.361 rg 0 692 595 150 re f
+0.122 0.478 0.549 rg 0 692 595 5 re f
+0.122 0.478 0.549 rg 50 792 32 32 re f
+BT /F2 21 Tf 1.000 1.000 1.000 rg 58 771 Td (N) Tj ET
+0.780 0.910 0.929 rg 95 778 46 2 re f
+BT /F2 25 Tf 1.000 1.000 1.000 rg 0.4 Tc 50 737 Td (NATNAEL ABABU CHERNET) Tj 0 Tc ET
+BT /F1 11.5 Tf 0.780 0.910 0.929 rg 0.5 Tc 50 715 Td (Amharic Transcription CV  |  Placeholder document) Tj 0 Tc ET
+BT /F2 8.5 Tf 0.780 0.910 0.929 rg 1.2 Tc 432 784 Td (PORTFOLIO CV FILE) Tj 0 Tc ET
+BT /F1 8.5 Tf 1.000 1.000 1.000 rg 0.3 Tc 432 768 Td (Debre Berhan, Ethiopia) Tj 0 Tc ET
+0.933 0.969 0.973 rg 50 628 188 24 re f
+0.122 0.478 0.549 rg 50 628 4 24 re f
+BT /F2 8.5 Tf 0.122 0.478 0.549 rg 0.8 Tc 63 636 Td (PLACEHOLDER  -  NOT A FINAL CV) Tj 0 Tc ET
+BT /F2 24 Tf 0.043 0.114 0.192 rg 50 588 Td (Replace this file before publishing.) Tj ET
+BT /F1 11.5 Tf 0.275 0.353 0.431 rg 50 562 Td (A working placeholder for the Amharic Transcription CV download button.) Tj ET
+BT /F1 11 Tf 0.275 0.353 0.431 rg 50 524 Td (This is a valid PDF so every download button on the portfolio works, but it is) Tj ET
+BT /F1 11 Tf 0.275 0.353 0.431 rg 50 507 Td (intentionally a placeholder. It does not contain a real CV.) Tj ET
+BT /F1 11 Tf 0.275 0.353 0.431 rg 50 482 Td (To publish your real CV, export it as a one-page PDF and replace this file at:) Tj ET
+0.039 0.125 0.220 rg 50 412 495 36 re f
+BT /F3 10.5 Tf 0.780 0.910 0.929 rg 64 426 Td (public/cv/Amharic-Transcription-CV.pdf) Tj ET
+BT /F1 11 Tf 0.275 0.353 0.431 rg 50 386 Td (Keep the filename the same, or update the "file" value for this CV in) Tj ET
+BT /F1 11 Tf 0.275 0.353 0.431 rg 50 369 Td (src/data/portfolio.js if you rename it.) Tj ET
+1 w 0.863 0.898 0.929 RG 50 304 m 545 304 l S
+BT /F2 9 Tf 0.122 0.478 0.549 rg 1.1 Tc 50 280 Td (FILE DETAILS) Tj 0 Tc ET
+BT /F2 9.5 Tf 0.392 0.459 0.541 rg 0.5 Tc 50 252 Td (ROLE) Tj 0 Tc ET
+BT /F1 10.5 Tf 0.043 0.114 0.192 rg 166 252 Td (Amharic Transcription CV) Tj ET
+0.5 w 0.863 0.898 0.929 RG 50 242 m 545 242 l S
+BT /F2 9.5 Tf 0.392 0.459 0.541 rg 0.5 Tc 50 224 Td (FILE NAME) Tj 0 Tc ET
+BT /F1 10.5 Tf 0.043 0.114 0.192 rg 166 224 Td (Amharic-Transcription-CV.pdf) Tj ET
+0.5 w 0.863 0.898 0.929 RG 50 214 m 545 214 l S
+BT /F2 9.5 Tf 0.392 0.459 0.541 rg 0.5 Tc 50 196 Td (FOLDER) Tj 0 Tc ET
+BT /F1 10.5 Tf 0.043 0.114 0.192 rg 166 196 Td (public/cv/) Tj ET
+0.5 w 0.863 0.898 0.929 RG 50 186 m 545 186 l S
+BT /F2 9.5 Tf 0.392 0.459 0.541 rg 0.5 Tc 50 168 Td (FOCUS) Tj 0 Tc ET
+BT /F1 10.5 Tf 0.043 0.114 0.192 rg 166 168 Td (Amharic/English transcription and review roles) Tj ET
+0.5 w 0.863 0.898 0.929 RG 50 158 m 545 158 l S
+BT /F2 9.5 Tf 0.392 0.459 0.541 rg 0.5 Tc 50 140 Td (PROFILE NOTE) Tj 0 Tc ET
+BT /F1 10.5 Tf 0.043 0.114 0.192 rg 166 140 Td (Amharic and English transcription, accuracy review, and language data quality.) Tj ET
+0.5 w 0.863 0.898 0.929 RG 50 130 m 545 130 l S
+BT /F2 9.5 Tf 0.392 0.459 0.541 rg 0.5 Tc 50 112 Td (CONTACT) Tj 0 Tc ET
+BT /F1 10.5 Tf 0.043 0.114 0.192 rg 166 112 Td (natnael81171@gmail.com  |  +251 935 364 560) Tj ET
+0.5 w 0.863 0.898 0.929 RG 50 102 m 545 102 l S
+0.933 0.969 0.973 rg 0 0 595 48 re f
+BT /F1 8.5 Tf 0.392 0.459 0.541 rg 0.2 Tc 50 20 Td (Placeholder document for Amharic-Transcription-CV.pdf - replace with the real PDF before launch.) Tj 0 Tc ET
+BT /F1 7.5 Tf 0.392 0.459 0.541 rg 0.2 Tc 50 9 Td (Natnael Ababu Chernet  |  Debre Berhan, Ethiopia  |  natnael81171@gmail.com) Tj 0 Tc ET
+endstream
+endobj
+8 0 obj
+<< /Title (Placeholder CV - Amharic Transcription CV) /Author (Natnael Ababu Chernet) /Subject (Placeholder document - replace with the final CV before publishing) /Creator (Natnael Portfolio placeholder generator) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000364 00000 n 
+0000000466 00000 n 
+0000000571 00000 n 
+0000004105 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+4338
+%%EOF

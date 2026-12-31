@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/*  Edit these values to adjust the navy / teal theme across the whole site.  */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, Cambria,
+    "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* Brand colours taken from the CV palette */
+  --color-navy: #16365c;
+  --color-navy-dark: #102a49;
+  --color-navy-deep: #0a2038;
+  --color-navy-ink: #0b1d31;
+
+  --color-teal: #1f7a8c;
+  --color-teal-bright: #2b93a6;
+  --color-teal-light: #7cc5cf;
+  --color-teal-pale: #c7e8ed;
+  --color-teal-soft: #eef7f8;
+
+  /* Neutrals */
+  --color-mist: #f4f7f9;
+  --color-body: #465a6e;
+  --color-muted: #64758a;
+  --color-line: #dce5ed;
+
+  --shadow-soft: 0 28px 60px -28px rgb(10 32 56 / 0.32);
+  --shadow-card: 0 2px 4px rgb(10 32 56 / 0.04),
+    0 20px 44px -26px rgb(10 32 56 / 0.22);
+  --shadow-lift: 0 8px 12px -8px rgb(10 32 56 / 0.08),
+    0 32px 60px -28px rgb(10 32 56 / 0.28);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-delayed: float 8s ease-in-out 1.4s infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-teal);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-bright);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Reusable visual helpers                                                   */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* Deep navy hero backdrop with soft teal light bleeding in from the right. */
+  .hero-surface {
+    background:
+      radial-gradient(
+        ellipse 55% 65% at 82% 16%,
+        rgb(31 122 140 / 0.36),
+        transparent 66%
+      ),
+      radial-gradient(
+        ellipse 42% 48% at 2% 96%,
+        rgb(43 147 166 / 0.14),
+        transparent 70%
+      ),
+      linear-gradient(145deg, #071a2d 0%, #0a2038 44%, #102c4b 100%);
+  }
+
+  /* Faint architectural grid used behind dark panels. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(22 54 92 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(22 54 92 / 0.05) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .mask-fade {
+    -webkit-mask-image: radial-gradient(
+      ellipse 78% 78% at 50% 42%,
+      #000 22%,
+      transparent 86%
+    );
+    mask-image: radial-gradient(
+      ellipse 78% 78% at 50% 42%,
+      #000 22%,
+      transparent 86%
+    );
+  }
+
+  .mask-fade-top {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+  }
+
+  /* Keyboard-only skip link, visible as soon as it receives focus. */
+  .skip-link {
+    position: fixed;
+    top: 0.9rem;
+    left: 1rem;
+    z-index: 100;
+    transform: translateY(-180%);
+    border-radius: 0.85rem;
+    background-color: #ffffff;
+    color: var(--color-navy);
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Reduced motion                                                            */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
