@@ -18,7 +18,7 @@ It is a fast, single-page React application with no backend, no database, and no
 - **Self-hosted fonts** (Manrope and Newsreader via Fontsource) — no requests to Google Fonts or other third parties.
 - **SEO ready**: descriptive title and meta description, canonical URL, Open Graph and Twitter Card tags, `Person` JSON-LD, web manifest, icons, `robots.txt`, and a `noscript` fallback with contact details.
 - **Accessible**: semantic landmarks, skip link, visible focus styles, labelled controls, and reduced-motion support.
-- **Deployment configs included** for Vercel, Netlify, and Cloudflare Pages, with sensible cache and security headers.
+- **Deployment configs included** for Vercel, Netlify, and Cloudflare Workers (static assets), with sensible cache and security headers.
 
 ---
 
@@ -117,7 +117,7 @@ In the `projects` array, every link currently set to `'#'` is a placeholder. Rep
 | `<meta property="og:image">` | line 42 |
 | `<meta name="twitter:image">` | line 61 |
 
-Also update the commented sitemap example in `public/robots.txt` if you add a sitemap. Absolute asset paths assume the site is served from the domain root (standard for Vercel, Netlify, Cloudflare Pages, or a root GitHub Pages site).
+Also update the commented sitemap example in `public/robots.txt` if you add a sitemap. Absolute asset paths assume the site is served from the domain root (standard for Vercel, Netlify, Cloudflare Workers/Pages, or a root GitHub Pages site).
 
 ### 4. Optional branding files — `public/`
 
@@ -156,7 +156,7 @@ Email, phone, LinkedIn, and GitHub are already set to the supplied values in `sr
 
 ## Free deployment
 
-The site is a static bundle, so it can be hosted for free on any static host. Configs for Vercel, Netlify, and Cloudflare Pages are already included. All of them deploy from a Git repository (GitHub, GitLab, or Bitbucket) on their free tiers, which is plenty for a personal portfolio.
+The site is a static bundle, so it can be hosted for free on any static host. Configs for Vercel, Netlify, and Cloudflare Workers are already included. All of them deploy from a Git repository (GitHub, GitLab, or Bitbucket) on their free tiers, which is plenty for a personal portfolio.
 
 ### Option A — Vercel (recommended)
 
@@ -181,7 +181,7 @@ On Windows PowerShell, use `npx vercel` if global npm scripts are blocked by the
 
 ### Option B — Netlify
 
-`netlify.toml` sets the build command (`npm run build`), publish directory (`dist`), `NODE_VERSION = "22"`, and the same cache/security headers. `public/_redirects` adds the single-page-app fallback (`/* /index.html 200`).
+`netlify.toml` sets the build command (`npm run build`), publish directory (`dist`), `NODE_VERSION = "22"`, the same cache/security headers, and the single-page-app fallback (`/* → /index.html`, status 200).
 
 **From the dashboard**
 
@@ -195,35 +195,40 @@ On Windows PowerShell, use `npx vercel` if global npm scripts are blocked by the
 2. Open <https://app.netlify.com/drop> and drag the **`dist`** folder onto the page.
 3. Netlify gives you a free `*.netlify.app` URL immediately. (For automatic redeploys on every change, connect the repository instead.)
 
-### Option C — Cloudflare Pages
+### Option C — Cloudflare Workers (static assets, Git-connected)
+
+Cloudflare's current "Workers & Pages → Create" dashboard flow creates a **Worker with static assets** and runs `npx wrangler deploy` after the build. This repository is configured for that flow with `wrangler.jsonc`:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Vite (or None with the two fields below) |
+| Framework preset | Vite (or None with the settings below) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Build output directory | `dist` (read from `wrangler.jsonc` → `assets.directory`) |
+| Deploy command | `npx wrangler deploy` (the dashboard default) |
 | Node version | Environment variable `NODE_VERSION` = `22` (`.nvmrc` also pins 22) |
 
-`public/_redirects` contains exactly `/* /index.html 200`, which Vite copies into `dist/_redirects` and Cloudflare Pages uses as the single-page-app fallback. `public/_headers` adds long-lived caching for `/assets/*` and the same security headers used by the other hosts.
+`wrangler.jsonc` sets `assets.directory` to `./dist` and `not_found_handling` to `single-page-application`, so non-file paths serve `index.html` with HTTP 200. `public/_headers` is copied into `dist/_headers` and adds long-lived caching for `/assets/*` plus the same security headers used by the other hosts.
 
-**From the dashboard (Git-connected, recommended)**
+> **Do not add a `_redirects` rule `/* /index.html 200` for Cloudflare Workers.** Workers static assets reject it during deploy with `Invalid _redirects configuration … Infinite loop detected in this rule [code: 100324]`, because HTML handling would normalise `/index.html` back to `/` and re-trigger the rule. The `not_found_handling` setting in `wrangler.jsonc` already provides the SPA fallback.
 
-1. Push the project to a GitHub repository (see the Git steps in the project hand-off or use GitHub Desktop).
-2. Sign in at <https://dash.cloudflare.com> and go to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Authorise GitHub, pick the repository, and click **Begin setup**.
-4. Enter a project name (this becomes `https://<project-name>.pages.dev`).
-5. Under **Build settings**, choose the **Vite** preset (or leave it as **None** and fill in manually). Confirm **Build command** = `npm run build` and **Build output directory** = `dist`.
-6. Expand **Environment variables** and add `NODE_VERSION` = `22` (for both Production and Preview if offered).
-7. Click **Save and Deploy**. Every later push to the production branch redeploys automatically, and other branches get preview URLs.
+**From the dashboard**
 
-**From the command line (direct upload)**
+1. Push the project to a GitHub repository.
+2. Sign in at <https://dash.cloudflare.com> and go to **Workers & Pages → Create → Workers → Connect to Git** (import the repository).
+3. Pick the repository, enter a project name (for example `natnael-portfolio`; this becomes `https://<project-name>.<your-subdomain>.workers.dev`), and confirm the build/deploy settings:
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+   - Add environment variable `NODE_VERSION` = `22` (production and preview).
+4. Click **Deploy**. Every later push to the production branch redeploys automatically; the first push after fixing `_redirects` should also trigger a new build.
+
+**From the command line (local, optional)**
 
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name=natnael-portfolio
+npx wrangler deploy
 ```
 
-**Drag-and-drop:** Cloudflare Pages does not offer a drag-and-drop upload; use the Git integration or Wrangler above.
+**Classic Cloudflare Pages (alternative):** if you create a Pages project instead (Workers & Pages → Create → Pages → Connect to Git), use build command `npm run build`, output directory `dist`, and `NODE_VERSION` = `22`. No `_redirects` file is needed because all section navigation uses hash anchors (`/#about`, `/#projects`, …) on the single `index.html`.
 
 ### Other free static hosts
 
@@ -248,7 +253,8 @@ natnael-portfolio/
 ├─ vite.config.js              # React + Tailwind Vite plugins
 ├─ eslint.config.js
 ├─ vercel.json                 # Vercel build, caching, security headers
-├─ netlify.toml                # Netlify build, Node 22, headers
+├─ netlify.toml                # Netlify build, Node 22, headers, SPA redirect
+├─ wrangler.jsonc              # Cloudflare Workers static assets (dist, SPA fallback)
 ├─ .nvmrc                      # pins Node 22
 ├─ .gitignore
 ├─ public/
@@ -261,8 +267,7 @@ natnael-portfolio/
 │  ├─ og-image.png             # 1200 × 630 social preview (includes real photo)
 │  ├─ site.webmanifest         # PWA manifest
 │  ├─ robots.txt               # crawler rules
-│  ├─ _redirects               # SPA fallback: /* /index.html 200 (Cloudflare Pages / Netlify)
-│  └─ _headers                 # cache + security headers (Cloudflare Pages)
+│  └─ _headers                 # cache + security headers (Cloudflare Workers / Pages)
 └─ src/
    ├─ main.jsx                 # React entry point; imports fonts and index.css
    ├─ App.jsx                  # page composition, skip link, MotionConfig
@@ -330,7 +335,7 @@ Styling:
 - **Fonts**: Manrope and Newsreader are bundled locally with `font-display: swap` and unicode-range subsets, so there are no third-party font requests.
 - **No tracking**: no analytics, cookies, embedded videos, or external scripts.
 - **Without JavaScript**: the `<noscript>` block still shows the name, role summary, email, and phone number.
-- **Caching**: hashed Vite assets under `/assets/*` are served with `Cache-Control: public, max-age=31536000, immutable` on Vercel and Netlify, and via `public/_headers` on Cloudflare Pages. `vite.config.js` sets the build output directory explicitly to `dist` so every host agrees.
+- **Caching**: hashed Vite assets under `/assets/*` are served with `Cache-Control: public, max-age=31536000, immutable` on Vercel and Netlify, and via `public/_headers` on Cloudflare Workers/Pages. `vite.config.js` sets the build output directory explicitly to `dist` so every host agrees.
 
 ---
 

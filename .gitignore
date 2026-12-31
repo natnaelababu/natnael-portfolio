@@ -33,3 +33,5 @@ Thumbs.db
 # Deployment tooling
 .vercel
 .netlify
+.wrangler/
+.dev.vars

@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers static-assets configuration.
+  // Used by Cloudflare Workers Builds when it runs `npx wrangler deploy`.
+  // Vite builds the site into ./dist; Wrangler uploads it as static assets.
+  "name": "natnael-portfolio",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html (HTTP 200) for any path that is not a real file, so
+    // deep links keep working. This replaces a `_redirects` SPA rule, which
+    // Cloudflare Workers rejects with error 100324 (infinite loop).
+    "not_found_handling": "single-page-application"
+  }
+}
