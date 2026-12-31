@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # After deploying, you can add your sitemap URL here:
-# Sitemap: https://your-domain.example/sitemap.xml
+# Sitemap: https://natnael-portfolio.natnael81171.workers.dev/sitemap.xml
